@@ -108,7 +108,7 @@ def esc(path):
     return path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
 
-def drawtext(textfile, font, size, color, x, y, borderw=0, bordercolor="black", alpha=None, shadow=False, box=False):
+def drawtext(textfile, font, size, color, x, y, borderw=0, bordercolor="black", alpha=None, shadow=False, box=False, enable=None):
     fc = color if alpha is None else f"{color}@%s" % alpha
     parts = [
         f"drawtext=fontfile={esc(font)}",
@@ -125,6 +125,8 @@ def drawtext(textfile, font, size, color, x, y, borderw=0, bordercolor="black", 
         parts += ["shadowcolor=black@0.55", "shadowx=2", "shadowy=2"]
     if box:
         parts += ["box=1", "boxcolor=black@0.42", "boxborderw=14"]
+    if enable is not None:
+        parts.append(f"enable='{enable}'")
     return ":".join(parts)
 
 
@@ -137,10 +139,23 @@ def write_text(workdir, name, text):
 
 def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
     """Ken-Burns zoompan + template overlays for one scene."""
-    zoom_expr = "1+0.09*on/%.1f" % frames if zoom_in else "1.09-0.09*on/%.1f" % frames
+    # Camera motion presets (highway-reference pin style): zoom/pan/tilt/dolly
+    motion = scene.get("motion") or ("zoom_in" if zoom_in else "zoom_out")
+    F = float(frames)
+    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    motions = {
+        "zoom_in": (f"1+0.09*on/{F}", cx, cy),
+        "zoom_out": (f"1.09-0.09*on/{F}", cx, cy),
+        "dolly": (f"1+0.16*on/{F}", cx, "(ih-ih/zoom)*0.42"),
+        "pan_right": ("1.12", f"(iw-iw/zoom)*on/{F}", cy),
+        "pan_left": ("1.12", f"(iw-iw/zoom)*(1-on/{F})", cy),
+        "tilt_up": ("1.12", cx, f"(ih-ih/zoom)*(1-on/{F})"),
+        "tilt_down": ("1.12", cx, f"(ih-ih/zoom)*on/{F}"),
+    }
+    z_expr, x_expr, y_expr = motions.get(motion, motions["zoom_in"])
     filters = [
         f"scale={SCALE_W}:{SCALE_H}:flags=lanczos",
-        f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}",
+        f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={frames}:s={W}x{H}:fps={FPS}",
     ]
 
     # watermark (top-left)
@@ -158,7 +173,7 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
     if pill_text:
         pill_px, _ = fit_fontsize(pill_text, FONT_800, 42, W - 300)
         tp = write_text(workdir, f"s{idx}_pill.txt", pill_text)
-        filters.append(drawtext(tp, FONT_800, pill_px, ORANGE, f"({W}-text_w)/2", 128, box=True))
+        filters.append(drawtext(tp, FONT_800, pill_px, ORANGE, f"({W}-text_w)/2", "'128-24*(1-min(t/0.5,1))'", box=True))
         y_shift = 92
 
     # headline line 1 (white) and line 2 (cyan, leading number yellow)
@@ -169,7 +184,7 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
     y1 = 182 + y_shift
     if hs_text:
         t = write_text(workdir, f"s{idx}_hs.txt", hs_text)
-        filters.append(drawtext(t, FONT_900, hs_px, "white", f"({W}-text_w)/2", y1, borderw=7))
+        filters.append(drawtext(t, FONT_900, hs_px, "white", f"({W}-text_w)/2", f"'{y1}+36*(1-min(t/0.6,1))'", borderw=7))
     y2 = y1 + hs_px + 46
     if hb_text:
         m = re.match(r"^([\d][\d.,%]*)\s+(.+)$", hb_text)
@@ -180,11 +195,12 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
             x0 = int((W - (w_num + w_rest)) / 2)
             tn = write_text(workdir, f"s{idx}_hbn.txt", num)
             tr = write_text(workdir, f"s{idx}_hbr.txt", rest)
-            filters.append(drawtext(tn, FONT_900, hb_px, YELLOW, x0, y2, borderw=7))
-            filters.append(drawtext(tr, FONT_900, hb_px, CYAN, x0 + int(w_num), y2, borderw=7))
+            y2a = f"'{y2}+36*(1-min(t/0.6,1))'"
+            filters.append(drawtext(tn, FONT_900, hb_px, YELLOW, x0, y2a, borderw=7))
+            filters.append(drawtext(tr, FONT_900, hb_px, CYAN, x0 + int(w_num), y2a, borderw=7))
         else:
             t = write_text(workdir, f"s{idx}_hb.txt", hb_text)
-            filters.append(drawtext(t, FONT_900, hb_px, CYAN, f"({W}-text_w)/2", y2, borderw=7))
+            filters.append(drawtext(t, FONT_900, hb_px, CYAN, f"({W}-text_w)/2", f"'{y2}+36*(1-min(t/0.6,1))'", borderw=7))
 
     # end card (combined-style layer: big handle + follow/share, refs #2/#4/#7)
     if scene.get("endcard"):
@@ -193,7 +209,18 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
         tf = write_text(workdir, f"s{idx}_follow.txt", "ఫాలో చేయండి · షేర్ చేయండి")
         filters.append(drawtext(tf, FONT_800, 46, "white", f"({W}-text_w)/2", 985, borderw=4))
 
-    # caption (bottom, wrapped white Telugu)
+    # layer labels (highway-ref style: technical labels pop in with delay)
+    for li2, lab in enumerate(scene.get("labels", [])):
+        lt = write_text(workdir, f"s{idx}_lab{li2}.txt", lab.get("text", ""))
+        lx = lab.get("x", 80)
+        ly = lab.get("y", 900)
+        delay = lab.get("delay", 0)
+        filters.append(
+            drawtext(lt, FONT_800, lab.get("size", 34), lab.get("color", "white"),
+                     lx, ly, box=True, enable=f"gte(t,{delay})")
+        )
+
+    # caption (bottom, wrapped white Telugu; optional cyan keyword highlight)
     cap = scene.get("caption", "")
     if cap:
         cap_px = 47
@@ -204,11 +231,25 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
         line_h = int(cap_px * 1.38)
         total_h = line_h * len(lines)
         y0 = H - 118 - total_h
+        hl = scene.get("highlight") or ""
         for li, line in enumerate(lines):
-            t = write_text(workdir, f"s{idx}_cap{li}.txt", line)
-            filters.append(
-                drawtext(t, FONT_700, cap_px, "white", f"({W}-text_w)/2", y0 + li * line_h, borderw=3)
-            )
+            y_base = y0 + li * line_h
+            y_expr = f"'{y_base}+18*(1-min(t/0.5,1))'"
+            if hl and hl in line:
+                before, after = line.split(hl, 1)
+                runs = [(txt, col) for txt, col in
+                        [(before, "white"), (hl, CYAN), (after, "white")] if txt]
+                widths = [text_width(txt, FONT_700, cap_px) for txt, _ in runs]
+                cx = int((W - sum(widths)) / 2)
+                for ri, ((rtxt, rcol), rw) in enumerate(zip(runs, widths)):
+                    t = write_text(workdir, f"s{idx}_cap{li}_{ri}.txt", rtxt)
+                    filters.append(drawtext(t, FONT_700, cap_px, rcol, cx, y_expr, borderw=3))
+                    cx += int(rw)
+            else:
+                t = write_text(workdir, f"s{idx}_cap{li}.txt", line)
+                filters.append(
+                    drawtext(t, FONT_700, cap_px, "white", f"({W}-text_w)/2", y_expr, borderw=3)
+                )
     return ",".join(filters)
 
 
