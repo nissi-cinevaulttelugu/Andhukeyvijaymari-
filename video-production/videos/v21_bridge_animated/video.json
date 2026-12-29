@@ -1,0 +1,339 @@
+{
+  "style_note": "Animated fix of v20: same script/3D scenes, plus moving sprites inside scenes (cars on bridge, boat on river, descending crane segment with cables, rising bubbles/smoke). Camera motions gentled on sprite scenes so objects stay on lanes.",
+  "id": "v21_bridge_animated",
+  "series_tag": "బ్రిడ్జి · కథ",
+  "watermark": "Andhukeyvijaymari",
+  "youtube_title": "నది మీద బ్రిడ్జి ఎలా కడతారు? 🌉😳 | Andhukeyvijaymari",
+  "description": "నది మీద బ్రిడ్జి ఎలా కడతారు? నీటి లోపల దాగిన పునాది రహస్యం ఇదే! 🌉\n#shorts #telugufacts #didyouknow #bridge #andhukeyvijaymari\nఇలాంటి నిజాలు రోజూ తెలుసుకోవడానికి follow చేయండి ❤️",
+  "hashtags": [
+    "shorts",
+    "telugufacts",
+    "didyouknow",
+    "bridge",
+    "andhukeyvijaymari"
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "image": "scenes/scene01.jpg",
+      "motion": "zoom_in",
+      "data_pill": "RIVER BRIDGE · 800 m",
+      "headline_small": "నది మీద",
+      "headline_big": "బ్రిడ్జి ఎలా కడతారు?",
+      "caption": "నది దాటాలంటే బ్రిడ్జి కావాలి... కానీ నీటి లోపల దాన్ని ఎలా నిలబెడతారు?",
+      "highlight": "బ్రిడ్జి",
+      "narration_te": "నది దాటాలంటే బ్రిడ్జి కావాలి. కానీ నీటి లోపల దాన్ని ఎలా నిలబెడతారో తెలుసా?",
+      "labels": [
+        {
+          "text": "800 m wide",
+          "x": 660,
+          "y": 1000,
+          "delay": 1.5
+        }
+      ],
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors, clean shapes, soft shadows. Aerial dolly view of a long highway bridge crossing a wide blue river between green patchwork fields at sunrise, small vehicles on the bridge, dramatic sky. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/car_top.png",
+          "w": 150,
+          "rot": -45,
+          "x0": -60,
+          "y0": 1430,
+          "x1": 760,
+          "y1": 480,
+          "dur": 6.0
+        },
+        {
+          "file": "sprites/car_top.png",
+          "w": 150,
+          "rot": 135,
+          "hue": 210,
+          "x0": 860,
+          "y0": 430,
+          "x1": -40,
+          "y1": 1380,
+          "dur": 6.0,
+          "delay": 0.4
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "image": "scenes/scene02.jpg",
+      "motion": "zoom_out",
+      "data_pill": "STEP 1 · SURVEY",
+      "headline_small": "మొదట",
+      "headline_big": "సర్వే చేస్తారు",
+      "caption": "ముందు నది వెడల్పు, ప్రవాహం, నేల స్వభావం కొలుస్తారు.",
+      "highlight": "సర్వే",
+      "narration_te": "ముందు నది వెడల్పు, ప్రవాహం, నేల స్వభావం కొలుస్తారు.",
+      "labels": [
+        {
+          "text": "River 800 m",
+          "x": 640,
+          "y": 960,
+          "delay": 1.0
+        },
+        {
+          "text": "Depth 12 m",
+          "x": 640,
+          "y": 1080,
+          "delay": 2.2
+        }
+      ],
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. Top-down aerial view of a winding river through green fields, tiny surveyor figures with tripod instrument on the riverbank, measuring markers. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/boat_top.png",
+          "w": 130,
+          "rot": -55,
+          "x0": 360,
+          "y0": 1650,
+          "x1": 720,
+          "y1": 1130,
+          "dur": 5.2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "image": "scenes/scene03.jpg",
+      "motion": "pan_right",
+      "data_pill": "STEP 2 · PILES",
+      "headline_small": "లోపల",
+      "headline_big": "పైల్స్ వేస్తారు",
+      "caption": "అడుగున గట్టి రాతి పొర వరకు లోతుగా పైల్స్ వేస్తారు.",
+      "highlight": "పైల్స్",
+      "narration_te": "అడుగున గట్టి రాతి పొర వరకు లోతుగా పైల్స్ వేస్తారు.",
+      "labels": [
+        {
+          "text": "Pile 40 m",
+          "x": 660,
+          "y": 960,
+          "delay": 1.2
+        },
+        {
+          "text": "Rock layer",
+          "x": 660,
+          "y": 1080,
+          "delay": 2.4
+        }
+      ],
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. Side tracking view of a drilling barge platform in a river with tall pile drilling rigs, cranes and workers in orange helmets, splashing water. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/smoke.png",
+          "w": 150,
+          "x_expr": "330",
+          "y_expr": "1120-mod(t*65,300)"
+        },
+        {
+          "file": "sprites/smoke.png",
+          "w": 130,
+          "x_expr": "345",
+          "y_expr": "1120-mod(t*65+100,300)"
+        },
+        {
+          "file": "sprites/smoke.png",
+          "w": 170,
+          "x_expr": "315",
+          "y_expr": "1120-mod(t*65+200,300)"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "image": "scenes/scene04.jpg",
+      "motion": "tilt_down",
+      "data_pill": "FOUNDATION",
+      "headline_small": "పునాది",
+      "headline_big": "40 m లోతులో!",
+      "caption": "నీటి లోపల కాంక్రీట్ వేసి పునాదిని గట్టిగా కడతారు.",
+      "highlight": "పునాదిని",
+      "narration_te": "నీటి లోపల కాంక్రీట్ వేసి పునాదిని గట్టిగా కడతారు.",
+      "labels": [
+        {
+          "text": "Foundation",
+          "x": 640,
+          "y": 920,
+          "delay": 1.0
+        },
+        {
+          "text": "Concrete",
+          "x": 640,
+          "y": 1040,
+          "delay": 2.0
+        },
+        {
+          "text": "Rock",
+          "x": 640,
+          "y": 1160,
+          "delay": 3.0
+        }
+      ],
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. Underwater cutaway view of a bridge pile foundation being poured with concrete inside a steel casing, soil and rock layers visible on the sides, circular magnifier inset in the upper right showing concrete detail with a thin leader line. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/bubbles.png",
+          "w": 110,
+          "x_expr": "150",
+          "y_expr": "1750-mod(t*115,680)"
+        },
+        {
+          "file": "sprites/bubbles.png",
+          "w": 100,
+          "x_expr": "480",
+          "y_expr": "1750-mod(t*115+230,680)"
+        },
+        {
+          "file": "sprites/bubbles.png",
+          "w": 120,
+          "x_expr": "810",
+          "y_expr": "1750-mod(t*115+460,680)"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "image": "scenes/scene05.jpg",
+      "motion": "zoom_in",
+      "data_pill": "STEP 3 · PILLARS",
+      "headline_small": "స్తంభాలు",
+      "headline_big": "30 m ఎత్తు!",
+      "caption": "పైల్స్ మీద స్తంభాలు నీటి పైకి లేస్తాయి.",
+      "highlight": "స్తంభాలు",
+      "narration_te": "పైల్స్ మీద స్తంభాలు నీటి పైకి లేస్తాయి.",
+      "labels": [
+        {
+          "text": "Pillar 30 m",
+          "x": 660,
+          "y": 1000,
+          "delay": 1.5
+        }
+      ],
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. Low-angle view looking up at tall concrete bridge pillars rising out of a blue river toward a bright sky, construction crane beside them, dramatic clouds. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/smoke.png",
+          "w": 120,
+          "x_expr": "790",
+          "y_expr": "1450-mod(t*60,240)"
+        },
+        {
+          "file": "sprites/smoke.png",
+          "w": 100,
+          "x_expr": "805",
+          "y_expr": "1450-mod(t*60+120,240)"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "image": "scenes/scene06.jpg",
+      "motion": "zoom_in",
+      "data_pill": "STEP 4 · DECK",
+      "headline_small": "డెక్",
+      "headline_big": "సెగ్మెంట్లు వస్తాయి!",
+      "caption": "ఒక్కో సెగ్మెంట్‌ను క్రేన్‌తో ఎత్తి డెక్‌గా అమరుస్తారు.",
+      "highlight": "డెక్‌గా",
+      "narration_te": "ఒక్కో సెగ్మెంట్‌ను క్రేన్‌తో ఎత్తి డెక్‌గా అమరుస్తారు.",
+      "labels": [
+        {
+          "text": "Segment",
+          "x": 680,
+          "y": 960,
+          "delay": 1.2
+        },
+        {
+          "text": "Crane",
+          "x": 680,
+          "y": 1080,
+          "delay": 2.2
+        }
+      ],
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. A large crane lifting a huge concrete bridge deck segment and placing it between two tall pillars over a river, workers guiding, blue sky. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/segment_cables.png",
+          "w": 540,
+          "x0": 270,
+          "y0": 620,
+          "x1": 270,
+          "y1": 760,
+          "dur": 4.4
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "image": "scenes/scene07.jpg",
+      "motion": "zoom_in",
+      "data_pill": "OPENING DAY",
+      "headline_small": "ఇప్పుడు",
+      "headline_big": "వాహనాలు పరుగుతాయి!",
+      "caption": "బ్రిడ్జి రెడీ! రెండు ఊర్లను కలిపే కొత్త దారి తెరుచుకుంటుంది.",
+      "highlight": "బ్రిడ్జి",
+      "narration_te": "బ్రిడ్జి రెడీ! రెండు ఊర్లను కలిపే కొత్త దారి తెరుచుకుంటుంది.",
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. Aerial forward view over a completed long bridge over a wide river at golden hour, cars and lorries driving across, green fields on both banks, long shadows. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/car_top.png",
+          "w": 72,
+          "rot": -90,
+          "x0": 565,
+          "y0": 1740,
+          "x1": 530,
+          "y1": 540,
+          "dur": 5.0
+        },
+        {
+          "file": "sprites/car_top.png",
+          "w": 72,
+          "rot": 90,
+          "hue": 210,
+          "x0": 490,
+          "y0": 520,
+          "x1": 435,
+          "y1": 1760,
+          "dur": 5.0,
+          "delay": 0.3
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "image": "scenes/scene08.jpg",
+      "motion": "zoom_out",
+      "data_pill": "PART 2 · రాబోతుంది",
+      "headline_small": "ఇంజనీరింగ్",
+      "headline_big": "అద్భుతం ఇదే!",
+      "endcard": true,
+      "caption": "నీటి లోపల దాగిన పునాదే బ్రిడ్జికి బలం! ఇలాంటి నిజాల కోసం ఫాలో చేయండి.",
+      "highlight": "పునాదే",
+      "narration_te": "నీటి లోపల దాగిన పునాదే బ్రిడ్జికి బలం! ఇలాంటి నిజాలు రోజూ తెలుసుకోవడానికి ఫాలో చేయండి.",
+      "image_prompt": "Vertical 9:16, 3D animation film still, stylized low-poly educational explainer render, flat vibrant colors. Wide aerial view of a majestic completed bridge at sunset over a calm river, warm orange sky reflections on water, peaceful village on the banks. No text, no watermark, no letters, no numbers.",
+      "sprites": [
+        {
+          "file": "sprites/boat_top.png",
+          "w": 74,
+          "rot": -18,
+          "x0": 95,
+          "y0": 735,
+          "x1": 415,
+          "y1": 620,
+          "dur": 7.2
+        },
+        {
+          "file": "sprites/car_top.png",
+          "w": 52,
+          "rot": -16,
+          "x0": 20,
+          "y0": 1105,
+          "x1": 430,
+          "y1": 925,
+          "dur": 7.2
+        }
+      ]
+    }
+  ]
+}

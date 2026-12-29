@@ -278,12 +278,45 @@ def render(video_dir, audio_dir="audio", out_name=None):
         total += dur
         seg = os.path.join(workdir, f"seg{i:02d}.mp4")
         vf = build_scene_filter(scene, meta, workdir, frames, i, zoom_in=(i % 2 == 1))
-        cmd = [
+        # Animated sprites (vehicles/boats/loads moving inside the scene)
+        sprites = scene.get("sprites", [])
+        inputs = [
             ffmpeg, "-y",
             "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", img,
             "-i", aud,
-            "-filter_complex", f"[0:v]{vf}[v];[1:a]apad[a]",
-            "-map", "[v]", "-map", "[a]",
+        ]
+        fc_parts = [f"[0:v]{vf}[v0]"]
+        prev = "v0"
+        for si, sp in enumerate(sprites):
+            sp_path = sp["file"]
+            if not os.path.isabs(sp_path):
+                sp_path = os.path.join(video_dir, sp_path)
+            inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", sp_path]
+            pre = f"[{2+si}:v]scale={sp.get('w', 160)}:-1"
+            if sp.get("rot"):
+                pre += f",rotate='{sp['rot'] * 0.0174533}':fillcolor='black@0.0'"
+            if sp.get("hue"):
+                pre += f",hue=h={sp['hue']}"
+            pre += ",format=rgba"
+            fc_parts.append(f"{pre}[s{si}]")
+            delay = float(sp.get("delay", 0))
+            mdur = float(sp.get("dur", max(dur - delay, 0.1)))
+            if "x_expr" in sp:
+                xe = sp["x_expr"]
+            else:
+                xe = f"{sp.get('x0', 0)}+({sp.get('x1', 0) - sp.get('x0', 0)})*min(max((t-{delay})/{mdur},0),1)"
+            if "y_expr" in sp:
+                ye = sp["y_expr"]
+            else:
+                ye = f"{sp.get('y0', 0)}+({sp.get('y1', 0) - sp.get('y0', 0)})*min(max((t-{delay})/{mdur},0),1)"
+            enable = f":enable='gte(t,{delay})'" if delay else ""
+            out_label = f"v{si + 1}"
+            fc_parts.append(f"[{prev}][s{si}]overlay=x='{xe}':y='{ye}'{enable}:eof_action=pass[{out_label}]")
+            prev = out_label
+        fc_parts.append("[1:a]apad[a]")
+        cmd = inputs + [
+            "-filter_complex", ";".join(fc_parts),
+            "-map", f"[{prev}]", "-map", "[a]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
