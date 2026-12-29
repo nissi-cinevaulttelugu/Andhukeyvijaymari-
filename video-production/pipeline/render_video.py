@@ -250,6 +250,12 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
                 filters.append(
                     drawtext(t, FONT_700, cap_px, "white", f"({W}-text_w)/2", y_expr, borderw=3)
                 )
+    if meta.get("grade"):
+        filters.append("eq=saturation=1.07:contrast=1.04")
+    if meta.get("vignette"):
+        filters.append("vignette=PI/4.2")
+    if meta.get("grain"):
+        filters.append("noise=alls=5:allf=t")
     if meta.get("transitions"):
         dur_s = frames / FPS
         filters.append(f"fade=t=in:st=0:d=0.3,fade=t=out:st={max(dur_s - 0.3, 0):.2f}:d=0.3")
@@ -297,7 +303,9 @@ def render(video_dir, audio_dir="audio", out_name=None):
                 sp_path = os.path.join(video_dir, sp_path)
             inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", sp_path]
             pre = f"[{2+si}:v]scale={sp.get('w', 160)}:-1"
-            if sp.get("rot"):
+            if sp.get("rot_expr"):
+                pre += f",rotate='{sp['rot_expr']}':fillcolor='black@0.0'"
+            elif sp.get("rot"):
                 pre += f",rotate='{sp['rot'] * 0.0174533}':fillcolor='black@0.0'"
             if sp.get("hue"):
                 pre += f",hue=h={sp['hue']}"
