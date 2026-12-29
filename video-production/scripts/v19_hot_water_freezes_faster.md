@@ -1,5 +1,7 @@
 # v19 — వేడి నీళ్లు ముందు గడ్డకడతాయా? 🧊
 
+**In production (combined style v2):** render spec in `../videos/v19_hot_water_freezes_faster/video.json`; scenes 1–3 images + voice ready, scenes 4–7 pending (image-generation limit reached this turn).
+
 **Series tag:** మంచు · కథ  
 **YouTube title:** వేడి నీళ్లు చల్లటి నీళ్ల కంటే ముందు గడ్డకడతాయా? 🧊😳 | Andhukeyvijaymari  
 **Hashtags:** #shorts #telugufacts #didyouknow #science #andhukeyvijaymari

@@ -1,5 +1,11 @@
 # Andhukeyvijaymari — Reference Style Guide (decoded from reference videos)
 
+> **v2 update:** The template below is now the **combined style** distilled
+> from all 8 reference videos — see `STYLE_ANALYSIS_ALL_REFERENCES.md` for the
+> per-video breakdown. New elements since v1: orange **data pill** per scene
+> (`data_pill` in video.json), yellow-number headlines, and a big-handle
+> **end card** (`endcard: true`) on the last scene. v17 used v1; v18+ use v2.
+
 Source of truth: `reference-videos/output-videos/v16_coconut_why_break.mp4` +
 `v16_thumb.jpg` (the channel's own produced template). The other 7 reference
 videos are 3D-animation explainers from other channels and were used only for

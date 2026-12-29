@@ -1,5 +1,7 @@
 # v18 — ఉల్లిపాయ కోస్తే కన్నీళ్లు ఎందుకు? 😢🧅
 
+**Rendered (combined style v2):** `../videos/v18_onion_tears/v18_onion_tears.mp4` (1080×1920, 30fps, 36s) + `thumbnail.jpg`. Render spec (pills/headlines/endcard) in `../videos/v18_onion_tears/video.json`.
+
 **Series tag:** ఉల్లిపాయ · కథ  
 **YouTube title:** ఉల్లిపాయ కోస్తే కన్నీళ్లు ఎందుకు వస్తాయి? 😢🧅 | Andhukeyvijaymari  
 **Hashtags:** #shorts #telugufacts #didyouknow #science #andhukeyvijaymari

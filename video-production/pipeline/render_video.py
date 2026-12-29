@@ -108,7 +108,7 @@ def esc(path):
     return path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
 
-def drawtext(textfile, font, size, color, x, y, borderw=0, bordercolor="black", alpha=None, shadow=False):
+def drawtext(textfile, font, size, color, x, y, borderw=0, bordercolor="black", alpha=None, shadow=False, box=False):
     fc = color if alpha is None else f"{color}@%s" % alpha
     parts = [
         f"drawtext=fontfile={esc(font)}",
@@ -123,6 +123,8 @@ def drawtext(textfile, font, size, color, x, y, borderw=0, bordercolor="black", 
         parts.append(f"bordercolor={bordercolor}")
     if shadow:
         parts += ["shadowcolor=black@0.55", "shadowx=2", "shadowy=2"]
+    if box:
+        parts += ["box=1", "boxcolor=black@0.42", "boxborderw=14"]
     return ":".join(parts)
 
 
@@ -150,18 +152,27 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
         drawtext(tag, FONT_800, 40, ORANGE, f"{W}-text_w-36", 44, borderw=2, bordercolor="black@0.45")
     )
 
+    # data pill (combined-style layer: place/date/number label, refs #1/#5)
+    pill_text = scene.get("data_pill", "")
+    y_shift = 0
+    if pill_text:
+        pill_px, _ = fit_fontsize(pill_text, FONT_800, 42, W - 300)
+        tp = write_text(workdir, f"s{idx}_pill.txt", pill_text)
+        filters.append(drawtext(tp, FONT_800, pill_px, ORANGE, f"({W}-text_w)/2", 128, box=True))
+        y_shift = 92
+
     # headline line 1 (white) and line 2 (cyan, leading number yellow)
     hs_text = scene.get("headline_small", "")
     hb_text = scene.get("headline_big", "")
     hs_px, _ = fit_fontsize(hs_text, FONT_900, 86, W - 120) if hs_text else (86, 0)
     hb_px, _ = fit_fontsize(hb_text, FONT_900, 108, W - 100) if hb_text else (108, 0)
-    y1 = 182
+    y1 = 182 + y_shift
     if hs_text:
         t = write_text(workdir, f"s{idx}_hs.txt", hs_text)
         filters.append(drawtext(t, FONT_900, hs_px, "white", f"({W}-text_w)/2", y1, borderw=7))
     y2 = y1 + hs_px + 46
     if hb_text:
-        m = re.match(r"^(\d+)\s+(.+)$", hb_text)
+        m = re.match(r"^([\d][\d.,%]*)\s+(.+)$", hb_text)
         if m:
             num, rest = m.group(1), " " + m.group(2)
             w_num = text_width(num, FONT_900, hb_px)
@@ -174,6 +185,13 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
         else:
             t = write_text(workdir, f"s{idx}_hb.txt", hb_text)
             filters.append(drawtext(t, FONT_900, hb_px, CYAN, f"({W}-text_w)/2", y2, borderw=7))
+
+    # end card (combined-style layer: big handle + follow/share, refs #2/#4/#7)
+    if scene.get("endcard"):
+        th = write_text(workdir, f"s{idx}_handle.txt", "@andhukeyvijaymari")
+        filters.append(drawtext(th, FONT_900, 68, YELLOW, f"({W}-text_w)/2", 880, borderw=6))
+        tf = write_text(workdir, f"s{idx}_follow.txt", "ఫాలో చేయండి · షేర్ చేయండి")
+        filters.append(drawtext(tf, FONT_800, 46, "white", f"({W}-text_w)/2", 985, borderw=4))
 
     # caption (bottom, wrapped white Telugu)
     cap = scene.get("caption", "")
