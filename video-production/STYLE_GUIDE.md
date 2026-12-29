@@ -1,5 +1,14 @@
 # Andhukeyvijaymari — Reference Style Guide (decoded from reference videos)
 
+> **🔒 LOCKED PROMPT (2026-12-29, permanent):** All future videos follow
+> `PROMPT_LOCKED.md` (Topic → Fully Animated 3D Video): auto script/title/
+> scenes from topic only, **never a static slideshow** — every scene must
+> have moving objects/vehicles/machines, background animation, cinematic
+> camera movement, motion graphics and transitions, synced to narration.
+> Reference video determines the permanent style; only topic, duration and
+> aspect ratio change. Finished MP4s go to Drive folder **"3d animations"**
+> (`1cZC_uj_0ArRsCZuaOEiXQrDMDznca2jC`). Defaults: 60 s, 9:16 if unspecified.
+
 > **v2 update:** The template below is now the **combined style** distilled
 > from all 8 reference videos — see `STYLE_ANALYSIS_ALL_REFERENCES.md` for the
 > per-video breakdown. New elements since v1: orange **data pill** per scene
