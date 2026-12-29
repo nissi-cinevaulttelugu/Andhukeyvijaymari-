@@ -250,7 +250,11 @@ def build_scene_filter(scene, meta, workdir, frames, idx, zoom_in=True):
                 filters.append(
                     drawtext(t, FONT_700, cap_px, "white", f"({W}-text_w)/2", y_expr, borderw=3)
                 )
-    return ",".join(filters)
+    if meta.get("transitions"):
+        dur_s = frames / FPS
+        filters.append(f"fade=t=in:st=0:d=0.3,fade=t=out:st={max(dur_s - 0.3, 0):.2f}:d=0.3")
+    # split: base (scale+zoompan) applied before sprites, text/fade after sprites
+    return ",".join(filters[:2]), ",".join(filters[2:])
 
 
 def render(video_dir, audio_dir="audio", out_name=None):
@@ -277,7 +281,7 @@ def render(video_dir, audio_dir="audio", out_name=None):
         frames = int(dur * FPS)
         total += dur
         seg = os.path.join(workdir, f"seg{i:02d}.mp4")
-        vf = build_scene_filter(scene, meta, workdir, frames, i, zoom_in=(i % 2 == 1))
+        vf_base, vf_text = build_scene_filter(scene, meta, workdir, frames, i, zoom_in=(i % 2 == 1))
         # Animated sprites (vehicles/boats/loads moving inside the scene)
         sprites = scene.get("sprites", [])
         inputs = [
@@ -285,7 +289,7 @@ def render(video_dir, audio_dir="audio", out_name=None):
             "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.2f}", "-i", img,
             "-i", aud,
         ]
-        fc_parts = [f"[0:v]{vf}[v0]"]
+        fc_parts = [f"[0:v]{vf_base}[v0]"]
         prev = "v0"
         for si, sp in enumerate(sprites):
             sp_path = sp["file"]
@@ -313,6 +317,8 @@ def render(video_dir, audio_dir="audio", out_name=None):
             out_label = f"v{si + 1}"
             fc_parts.append(f"[{prev}][s{si}]overlay=x='{xe}':y='{ye}'{enable}:eof_action=pass[{out_label}]")
             prev = out_label
+        fc_parts.append(f"[{prev}]{vf_text}[vout]")
+        prev = "vout"
         fc_parts.append("[1:a]apad[a]")
         cmd = inputs + [
             "-filter_complex", ";".join(fc_parts),
@@ -334,8 +340,16 @@ def render(video_dir, audio_dir="audio", out_name=None):
     with open(list_path, "w", encoding="utf-8") as f:
         for s in segments:
             f.write(f"file '{s}'\n")
+    bgm_rel = meta.get("bgm")
+    bgm_path = None
+    concat_out = out
+    if bgm_rel:
+        p = bgm_rel if os.path.isabs(bgm_rel) else os.path.join(video_dir, bgm_rel)
+        if os.path.exists(p):
+            bgm_path = p
+            concat_out = os.path.join(workdir, "final_nomix.mp4")
     r = subprocess.run(
-        [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", out],
+        [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", concat_out],
         capture_output=True, text=True,
     )
     if r.returncode != 0:
@@ -343,12 +357,28 @@ def render(video_dir, audio_dir="audio", out_name=None):
         r = subprocess.run(
             [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", list_path,
              "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "160k", out],
+             "-c:a", "aac", "-b:a", "160k", concat_out],
             capture_output=True, text=True,
         )
         if r.returncode != 0:
             print(r.stderr[-4000:])
             sys.exit("concat failed")
+
+    if bgm_path:
+        vol = meta.get("bgm_volume", 0.16)
+        r = subprocess.run(
+            [ffmpeg, "-y", "-i", concat_out, "-stream_loop", "-1", "-i", bgm_path,
+             "-filter_complex",
+             f"[1:a]atrim=0:{total:.2f},asetpts=PTS-STARTPTS,volume={vol},afade=t=in:st=0:d=1,afade=t=out:st={max(total - 1.5, 0):.2f}:d=1.5[bg];"
+             "[0:a]volume=1.0[vo];[vo][bg]amix=inputs=2:duration=first:normalize=0[aout]",
+             "-map", "0:v", "-map", "[aout]", "-c:v", "copy",
+             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", out],
+            capture_output=True, text=True,
+        )
+        if r.returncode != 0:
+            print(r.stderr[-3000:])
+            sys.exit("bgm mix failed")
+        print(f"background music mixed: {bgm_path} @ volume {vol}")
 
     thumb = os.path.join(video_dir, "thumbnail.jpg")
     subprocess.run([ffmpeg, "-y", "-ss", "1", "-i", out, "-frames:v", "1", "-q:v", "3", thumb],
