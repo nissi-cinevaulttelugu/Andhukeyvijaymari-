@@ -1,0 +1,6 @@
+.venv/
+**/_work/
+__pycache__/
+*.pyc
+
+**/_work/

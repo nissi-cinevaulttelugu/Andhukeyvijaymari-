@@ -1,0 +1,329 @@
+{
+ "style_note": "Animated fix of v20: same script/3D scenes, plus moving sprites inside scenes (cars on bridge, boat on river, descending crane segment with cables, rising bubbles/smoke). Camera motions gentled on sprite scenes so objects stay on lanes.",
+ "id": "v22_railway_track",
+ "series_tag": "రైలు · కథ",
+ "watermark": "Andhukeyvijaymari",
+ "youtube_title": "రైల్వే ట్రాక్ ఎలా వేస్తారు? 🚂😳 | Andhukeyvijaymari",
+ "description": "రైలు పట్టాలు నేల మీద ఎలా వేస్తారు? సర్వే నుండి బ్యాలస్ట్ రహస్యం, స్లీపర్లు, వెల్డింగ్ వరకు — Highway reference స్టైల్‌లో పూర్తి 3D యానిమేషన్! 🚂\n\n#telugu #didyouknow #railway #andhukeyvijaymari",
+ "hashtags": [
+  "telugu",
+  "didyouknow",
+  "railway",
+  "train",
+  "facts",
+  "shorts"
+ ],
+ "bgm": "audio/music.wav",
+ "bgm_volume": 0.15,
+ "transitions": true,
+ "scenes": [
+  {
+   "n": 1,
+   "image": "scenes/scene01.jpg",
+   "motion": "zoom_in",
+   "data_pill": "RAILWAY TRACK · HOW?",
+   "headline_small": "రైల్వే ట్రాక్",
+   "headline_big": "ఎలా వేస్తారు?",
+   "caption": "చూసారా? ఈ పట్టాలు ఎలా వేస్తారో తెలుసా? ఒక్కో రైలు 13 మీటర్లు, ఏనుగు బరువు! కానీ అసలు రహస్యం కింద ఉంది!",
+   "highlight": "పట్టాలు",
+   "narration_te": "చూసారా? ఈ పట్టాలు ఎలా వేస్తారో తెలుసా? ఒక్కో రైలు 13 మీటర్లు, ఏనుగు బరువు! కానీ అసలు రహస్యం కింద ఉంది!",
+   "labels": [
+    {
+     "text": "13 m steel rail",
+     "x": 430,
+     "y": 1180,
+     "delay": 2.0
+    },
+    {
+     "text": "1 elephant heavy!",
+     "x": 180,
+     "y": 1520,
+     "delay": 3.5
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/train_top_up.png",
+     "w": 560,
+     "x0": -160,
+     "x1": 340,
+     "y0": 1280,
+     "y1": 360,
+     "dur": 10.81,
+     "delay": 0
+    },
+    {
+     "file": "sprites/clouds.png",
+     "w": 430,
+     "x_expr": "-350+mod(t*22,1750)",
+     "y_expr": "90",
+     "dur": 99,
+     "delay": 0
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "image": "scenes/scene02.jpg",
+   "motion": "pan_right",
+   "data_pill": "STEP 1 · SURVEY",
+   "headline_small": "ముందుగా",
+   "headline_big": "భూమి సర్వే",
+   "caption": "ముందుగా భూమిని సర్వే చేస్తారు. నీరు నిలవకుండా, నేరుగా ఉండే దారిని గుర్తిస్తారు.",
+   "highlight": "సర్వే",
+   "narration_te": "ముందుగా భూమిని సర్వే చేస్తారు. నీరు నిలవకుండా, నేరుగా ఉండే దారిని గుర్తిస్తారు.",
+   "labels": [
+    {
+     "text": "Straight route",
+     "x": 620,
+     "y": 980,
+     "delay": 2.0
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/clouds.png",
+     "w": 400,
+     "x_expr": "-350+mod(t*18,1750)",
+     "y_expr": "70",
+     "dur": 99,
+     "delay": 0
+    },
+    {
+     "file": "sprites/birds.png",
+     "w": 150,
+     "x_expr": "-150+mod(t*45,1400)",
+     "y_expr": "230",
+     "dur": 99,
+     "delay": 1.0
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "image": "scenes/scene03.jpg",
+   "motion": "zoom_out",
+   "data_pill": "STEP 2 · EARTHWORK",
+   "headline_small": "నేలను",
+   "headline_big": "చదును చేస్తారు",
+   "caption": "బుల్డోజర్లు, రోలర్లతో నేలను చదును చేసి గట్టి పునాది తయారు చేస్తారు.",
+   "highlight": "చదును",
+   "narration_te": "బుల్డోజర్లు, రోలర్లతో నేలను చదును చేసి గట్టి పునాది తయారు చేస్తారు.",
+   "labels": [
+    {
+     "text": "Bulldozer",
+     "x": 170,
+     "y": 1140,
+     "delay": 1.5
+    },
+    {
+     "text": "Road roller",
+     "x": 660,
+     "y": 1170,
+     "delay": 2.5
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/truck_side.png",
+     "w": 340,
+     "x0": -430,
+     "x1": 1160,
+     "y0": 1121,
+     "y1": 1121,
+     "dur": 5.97,
+     "delay": 0
+    },
+    {
+     "file": "sprites/clouds.png",
+     "w": 380,
+     "x_expr": "-350+mod(t*20,1750)",
+     "y_expr": "130",
+     "dur": 99,
+     "delay": 0
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "image": "scenes/scene04.jpg",
+   "motion": "zoom_in",
+   "data_pill": "THE SECRET · BALLAST",
+   "headline_small": "కింద దాగిన",
+   "headline_big": "రహస్యం!",
+   "caption": "ఇప్పుడు రహస్యం! పట్టాల కింద రాళ్ళ పొరే బ్యాలస్ట్. ఇది నీటిని కిందకు పోనిస్తుంది, బరువును పంచుతుంది.",
+   "highlight": "బ్యాలస్ట్",
+   "narration_te": "ఇప్పుడు రహస్యం! పట్టాల కింద రాళ్ళ పొరే బ్యాలస్ట్. ఇది నీటిని కిందకు పోనిస్తుంది, బరువును పంచుతుంది.",
+   "labels": [
+    {
+     "text": "Rails",
+     "x": 150,
+     "y": 430,
+     "delay": 1.0
+    },
+    {
+     "text": "Sleepers",
+     "x": 300,
+     "y": 580,
+     "delay": 2.0
+    },
+    {
+     "text": "Ballast stones",
+     "x": 420,
+     "y": 790,
+     "delay": 3.0
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/clouds.png",
+     "w": 330,
+     "x_expr": "-300+mod(t*16,1600)",
+     "y_expr": "60",
+     "dur": 99,
+     "delay": 0
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "image": "scenes/scene05.jpg",
+   "motion": "pan_left",
+   "data_pill": "STEP 3 · SLEEPERS",
+   "headline_small": "కాంక్రీట్",
+   "headline_big": "స్లీపర్లు పరుస్తారు",
+   "caption": "తర్వాత కాంక్రీట్ స్లీపర్లను యంత్రంతో సమాన దూరంలో పరుస్తారు.",
+   "highlight": "స్లీపర్లను",
+   "narration_te": "తర్వాత కాంక్రీట్ స్లీపర్లను యంత్రంతో సమాన దూరంలో పరుస్తారు.",
+   "labels": [
+    {
+     "text": "Sleeper machine",
+     "x": 520,
+     "y": 950,
+     "delay": 2.0
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/truck_side.png",
+     "w": 300,
+     "x0": -400,
+     "x1": 1160,
+     "y0": 1060,
+     "y1": 1060,
+     "dur": 5.25,
+     "delay": 0
+    },
+    {
+     "file": "sprites/clouds.png",
+     "w": 400,
+     "x_expr": "-350+mod(t*20,1750)",
+     "y_expr": "110",
+     "dur": 99,
+     "delay": 0
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "image": "scenes/scene06.jpg",
+   "motion": "zoom_in",
+   "data_pill": "STEP 4 · WELDING",
+   "headline_small": "13 మీటర్ల రైళ్ళు",
+   "headline_big": "వెల్డింగ్‌తో కలుపుతారు",
+   "caption": "13 మీటర్ల రైళ్ళను వెల్డింగ్‌తో కలుపుతారు. అందుకే టక్... టక్... శబ్దం!",
+   "highlight": "వెల్డింగ్",
+   "narration_te": "13 మీటర్ల రైళ్ళను వెల్డింగ్‌తో కలుపుతారు. అందుకే టక్... టక్... శబ్దం!",
+   "labels": [
+    {
+     "text": "Tak... Tak... sound!",
+     "x": 430,
+     "y": 1200,
+     "delay": 3.0
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/sparks.png",
+     "w": 300,
+     "x_expr": "330",
+     "y_expr": "1330+8*sin(t*20)",
+     "dur": 6.25,
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "image": "scenes/scene07.jpg",
+   "motion": "zoom_out",
+   "data_pill": "TEST RUN",
+   "headline_small": "చివరగా",
+   "headline_big": "మొదటి రైలు!",
+   "caption": "చివరగా చెక్ చేసి రైలు పరీక్ష నడుపుతారు. అంతా సరిగ్గా ఉంటేనే మొదటి రైలు ప్రయాణం!",
+   "highlight": "మొదటి రైలు",
+   "narration_te": "చివరగా చెక్ చేసి రైలు పరీక్ష నడుపుతారు. అంతా సరిగ్గా ఉంటేనే మొదటి రైలు ప్రయాణం!",
+   "labels": [
+    {
+     "text": "First train!",
+     "x": 380,
+     "y": 1120,
+     "delay": 2.5
+    }
+   ],
+   "sprites": [
+    {
+     "file": "sprites/train_side.png",
+     "w": 1000,
+     "x0": -1150,
+     "x1": 320,
+     "y0": 1083,
+     "y1": 1083,
+     "dur": 6.37,
+     "delay": 0.6
+    },
+    {
+     "file": "sprites/clouds.png",
+     "w": 420,
+     "x_expr": "-350+mod(t*20,1750)",
+     "y_expr": "100",
+     "dur": 99,
+     "delay": 0
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "image": "scenes/scene08.jpg",
+   "motion": "zoom_in",
+   "data_pill": "PART 2 · రాబోతుంది",
+   "endcard": true,
+   "headline_small": "అదే",
+   "headline_big": "రహస్యం!",
+   "caption": "చూసారా? ఈ సాధారణ పట్టాల కింద ఇంత పెద్ద సైన్స్ దాగి ఉంది! ఫాలో అవ్వండి!",
+   "highlight": "సైన్స్",
+   "narration_te": "చూసారా? ఈ సాధారణ పట్టాల కింద ఇంత పెద్ద సైన్స్ దాగి ఉంది! ఫాలో అవ్వండి!",
+   "labels": [],
+   "sprites": [
+    {
+     "file": "sprites/train_top_rev.png",
+     "w": 420,
+     "x0": 450,
+     "x1": 60,
+     "y0": 300,
+     "y1": 1050,
+     "dur": 6.25,
+     "delay": 0
+    },
+    {
+     "file": "sprites/clouds.png",
+     "w": 380,
+     "x_expr": "-350+mod(t*18,1750)",
+     "y_expr": "90",
+     "dur": 99,
+     "delay": 0
+    }
+   ]
+  }
+ ]
+}
